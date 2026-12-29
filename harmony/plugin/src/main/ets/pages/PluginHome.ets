@@ -1,15 +1,13 @@
+import { MainPage } from '../components/MainPage';
+
 @Entry
 @Component
 struct PluginHome {
   build() {
     Column() {
-      Text('插件页面')
-        .fontSize(28)
-        .fontWeight(FontWeight.Bold)
+      MainPage()
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .backgroundColor('#FFFFFF')
   }
 }
