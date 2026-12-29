@@ -83,7 +83,7 @@ hdc install -r entry/build/default/outputs/default/entry-default-unsigned.hap
 hdc install -r plugin/build/default/outputs/default/plugin-default-unsigned.hap
 ```
 
-打开应用后，首页是原生壳。点“调用插件”进入插件页，页面上会显示“壳工程调用：来自鸿蒙壳”。再点“回调壳工程”，会回到壳首页，并显示插件回调内容。
+打开应用后，首页是原生壳。点“调用插件”进入插件页，打开时会带上默认字符串参数，页面上会显示“壳工程调用：来自鸿蒙壳的默认参数”。再点“回调壳工程”，会回到壳首页，并显示插件回调内容。
 
 ## 导出插件
 
@@ -104,7 +104,7 @@ cd Demo4/ios
 ./sync-arkuix.sh
 ```
 
-再用 Xcode 打开 `Demo4/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”后看到的是同一套插件 UI。进入插件页后，点右上角“调用插件”，页面会显示“壳工程调用：来自 iOS 壳”。再点插件页里的“回调壳工程”，原生壳会弹出回调内容。
+再用 Xcode 打开 `Demo4/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”时会带上默认字符串参数，插件页会显示“壳工程调用：来自 iOS 壳的默认参数”。再点插件页里的“回调壳工程”，原生壳会弹出回调内容。
 
 `ios/sync-arkuix.sh` 只复制 `plugin` 和 `systemres`。第一次编译前必须先同步，因为 Xcode 会先解析 XCFramework。
 
