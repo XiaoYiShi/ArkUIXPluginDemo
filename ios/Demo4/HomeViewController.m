@@ -1,4 +1,6 @@
 #import "HomeViewController.h"
+#import "PluginConfig.h"
+#import "PluginViewController.h"
 
 @implementation HomeViewController
 
@@ -26,6 +28,7 @@
     [button setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     button.layer.cornerRadius = 22;
     button.translatesAutoresizingMaskIntoConstraints = NO;
+    [button addTarget:self action:@selector(openPlugin) forControlEvents:UIControlEventTouchUpInside];
 
     [self.view addSubview:title];
     [self.view addSubview:subtitle];
@@ -41,6 +44,12 @@
         [button.widthAnchor constraintEqualToConstant:220],
         [button.heightAnchor constraintEqualToConstant:44]
     ]];
+}
+
+- (void)openPlugin {
+    PluginViewController *page = [[PluginViewController alloc] initWithInstanceName:Demo4PluginInstanceName()];
+    page.title = @"插件页面";
+    [self.navigationController pushViewController:page animated:YES];
 }
 
 @end
