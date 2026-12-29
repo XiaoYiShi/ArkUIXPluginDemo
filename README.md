@@ -7,7 +7,7 @@ Demo4 练习的是插件接入：鸿蒙原生壳保持原生，跨端页面放�
 ## 目录
 
 ```text
-Demo4/
+ArkUIXPluginDemo/
   harmony/          鸿蒙工程
     entry/          原生壳
     plugin/         跨端插件
@@ -69,7 +69,7 @@ hwsdk.dir=/Applications/DevEco-Studio.app/Contents/sdk
 
 ## 鸿蒙运行
 
-在 `Demo4/harmony` 编译：
+在 `ArkUIXPluginDemo/harmony` 编译：
 
 ```bash
 ./hvigorw --stop-daemon
@@ -87,7 +87,7 @@ hdc install -r plugin/build/default/outputs/default/plugin-default-unsigned.hap
 
 ## 导出插件
 
-仍在 `Demo4/harmony`：
+仍在 `ArkUIXPluginDemo/harmony`：
 
 ```bash
 /Users/shixiaoyi/Library/ArkUI-X/Sdk/26.0.0/arkui-x/toolchains/bin/ace build ios-framework --debug -s
@@ -100,11 +100,11 @@ hdc install -r plugin/build/default/outputs/default/plugin-default-unsigned.hap
 先把插件包和运行时框架同步到 iOS 工程：
 
 ```bash
-cd Demo4/ios
+cd ArkUIXPluginDemo/ios
 ./sync-arkuix.sh
 ```
 
-再用 Xcode 打开 `Demo4/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”时会带上默认字符串参数，插件页会显示“壳工程调用：来自 iOS 壳的默认参数”。再点插件页里的“回调壳工程”，原生壳会弹出回调内容。
+再用 Xcode 打开 `ArkUIXPluginDemo/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”时会带上默认字符串参数，插件页会显示“壳工程调用：来自 iOS 壳的默认参数”。再点插件页里的“回调壳工程”，原生壳会弹出回调内容。
 
 `ios/sync-arkuix.sh` 只复制 `plugin` 和 `systemres`。第一次编译前必须先同步，因为 Xcode 会先解析 XCFramework。
 
