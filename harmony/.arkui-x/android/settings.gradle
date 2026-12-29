@@ -1,0 +1,2 @@
+include ':library'
+rootProject.name = "com.example.demo4"
