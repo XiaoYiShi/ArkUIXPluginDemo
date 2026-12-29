@@ -1,6 +1,7 @@
 #import "HomeViewController.h"
 #import "PluginConfig.h"
 #import "PluginViewController.h"
+#import <libarkui_ios/WantParams.h>
 
 @interface HomeViewController ()
 @property (nonatomic, strong) UILabel *callbackLabel;
@@ -66,6 +67,11 @@
     PluginViewController *page = [[PluginViewController alloc] initWithInstanceName:Demo4PluginInstanceName()];
     page.title = @"插件页面";
     page.callbackDelegate = self;
+
+    WantParams *wantParams = [[WantParams alloc] init];
+    [wantParams addValue:@"shellMessage" value:Demo4ShellCallMessage];
+    page.params = [wantParams toWantParamsString];
+
     [self.navigationController pushViewController:page animated:YES];
 }
 
