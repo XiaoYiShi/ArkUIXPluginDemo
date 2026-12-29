@@ -22,6 +22,7 @@ Demo4/
 - `plugin` 是 feature 模块，页面是计数器和待办列表。
 - ArkUI-X 只导出 `plugin`，不导出 `entry`。
 - iOS 首页是原生页面，点击后用 `PluginViewController` 打开同一套插件页面。
+- 壳和插件之间有一次调用、一次回调。鸿蒙用 Ability 传参，iOS 用 Bridge 方法调用。
 
 ## 分步提交
 
@@ -82,7 +83,7 @@ hdc install -r entry/build/default/outputs/default/entry-default-unsigned.hap
 hdc install -r plugin/build/default/outputs/default/plugin-default-unsigned.hap
 ```
 
-打开应用后，首页是原生壳。点“打开插件页面”进入插件里的练习台。
+打开应用后，首页是原生壳。点“调用插件”进入插件页，页面上会显示“壳工程调用：来自鸿蒙壳”。再点“回调壳工程”，会回到壳首页，并显示插件回调内容。
 
 ## 导出插件
 
@@ -103,17 +104,20 @@ cd Demo4/ios
 ./sync-arkuix.sh
 ```
 
-再用 Xcode 打开 `Demo4/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”后看到的是同一套插件 UI。
+再用 Xcode 打开 `Demo4/ios/Demo4.xcodeproj`，选 iPhone 模拟器运行。首页是原生壳，点“打开插件页面”后看到的是同一套插件 UI。进入插件页后，点右上角“调用插件”，页面会显示“壳工程调用：来自 iOS 壳”。再点插件页里的“回调壳工程”，原生壳会弹出回调内容。
 
 `ios/sync-arkuix.sh` 只复制 `plugin` 和 `systemres`。第一次编译前必须先同步，因为 Xcode 会先解析 XCFramework。
 
 ## 关键文件
 
-- `harmony/entry/src/main/ets/pages/Index.ets`：原生壳打开插件
+- `harmony/entry/src/main/ets/pages/Index.ets`：原生壳调用插件
+- `harmony/entry/src/main/ets/entryability/EntryAbility.ets`：接收插件回调
+- `harmony/plugin/src/main/ets/shell/ShellLink.ets`：插件侧调用和回调
 - `harmony/plugin/src/main/ets/pages/PluginHome.ets`：插件首页
-- `harmony/plugin/src/main/ets/components/MainPage.ets`：计数器和待办列表
+- `harmony/plugin/src/main/ets/components/MainPage.ets`：计数器、待办列表和回调按钮
 - `harmony/plugin/src/main/ets/components/DetailPage.ets`：待办详情
 - `harmony/.arkui-x/arkui-x-config.json5`：只导出 `plugin`
 - `ios/Demo4/PluginConfig.h`：iOS 侧插件常量
-- `ios/Demo4/PluginViewController.m`：iOS 打开插件页
+- `ios/Demo4/PluginViewController.m`：iOS 打开插件页，并调用插件方法
+- `ios/Demo4/ShellBridge.m`：iOS 接收插件回调
 - `ios/sync-arkuix.sh`：同步共享插件包
