@@ -1,7 +1,7 @@
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
-import { saveShellMessage, setupPluginBridge, SHELL_MESSAGE_KEY } from '../shell/ShellLink';
+import { DEFAULT_SHELL_MESSAGE, saveShellMessage, setupPluginBridge, SHELL_MESSAGE_KEY } from '../shell/ShellLink';
 
 const DOMAIN = 0x0000;
 
@@ -47,6 +47,8 @@ export default class PluginAbility extends UIAbility {
     const parameters = want.parameters;
     if (parameters && parameters[SHELL_MESSAGE_KEY]) {
       saveShellMessage(`${parameters[SHELL_MESSAGE_KEY]}`);
+      return;
     }
+    saveShellMessage(DEFAULT_SHELL_MESSAGE);
   }
 }

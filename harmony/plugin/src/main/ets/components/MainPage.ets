@@ -1,17 +1,17 @@
 import { common } from '@kit.AbilityKit';
 import { DetailParam, TodoItem } from '../model/TodoItem';
 import { DetailPage } from './DetailPage';
-import { callbackToShell, readShellMessage, SHELL_MESSAGE_KEY } from '../shell/ShellLink';
+import { callbackToShell, DEFAULT_SHELL_MESSAGE, readShellMessage, SHELL_MESSAGE_KEY } from '../shell/ShellLink';
 
 AppStorage.setOrCreate('count', 0);
 AppStorage.setOrCreate('todos', [] as TodoItem[]);
-AppStorage.setOrCreate(SHELL_MESSAGE_KEY, '尚未收到壳工程调用');
+AppStorage.setOrCreate(SHELL_MESSAGE_KEY, DEFAULT_SHELL_MESSAGE);
 
 @Component
 export struct MainPage {
   @StorageLink('count') count: number = 0;
   @StorageLink('todos') todos: TodoItem[] = [];
-  @StorageLink('shellMessage') shellMessage: string = '尚未收到壳工程调用';
+  @StorageLink('shellMessage') shellMessage: string = DEFAULT_SHELL_MESSAGE;
   @State inputText: string = '';
   @State callbackStatus: string = '还没有回调壳工程';
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();

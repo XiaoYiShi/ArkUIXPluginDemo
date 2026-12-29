@@ -5,7 +5,7 @@ const DOMAIN = 0x0000;
 const BUNDLE_NAME = 'com.example.demo4';
 const PLUGIN_MODULE = 'plugin';
 const PLUGIN_ABILITY = 'PluginAbility';
-const SHELL_MESSAGE = '来自鸿蒙壳';
+const SHELL_MESSAGE = '来自鸿蒙壳的默认参数';
 
 @Entry
 @Component
