@@ -1,0 +1,10 @@
+{
+  "crossplatform": true,
+  "modules": [
+    "plugin"
+  ],
+  "platforms": [
+    "android",
+    "ios"
+  ]
+}
