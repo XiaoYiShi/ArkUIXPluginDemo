@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+export NODE_HOME="${NODE_HOME:-/Applications/DevEco-Studio.app/Contents/tools/node}"
+export JAVA_HOME="${JAVA_HOME:-/Applications/DevEco-Studio.app/Contents/jbr/Contents/Home}"
+export DEVECO_SDK_HOME="${DEVECO_SDK_HOME:-/Applications/DevEco-Studio.app/Contents/sdk}"
+exec /Applications/DevEco-Studio.app/Contents/tools/hvigor/bin/hvigorw "$@"
