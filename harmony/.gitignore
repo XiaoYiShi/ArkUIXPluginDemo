@@ -10,3 +10,8 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
+/.arkui-x/ios/frameworks
+/.arkui-x/ios/arkui-x
+/.arkui-x/android/library/src/main/assets
+/.arkui-x/android/.gradle
+/.arkui-x/android/library/build
