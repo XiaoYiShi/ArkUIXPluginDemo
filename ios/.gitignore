@@ -1,0 +1,5 @@
+/build
+/frameworks
+/arkui-x
+xcuserdata/
+*.xcuserstate
