@@ -5,7 +5,9 @@ import { callbackToShell, DEFAULT_SHELL_MESSAGE, readShellMessage, SHELL_MESSAGE
 
 AppStorage.setOrCreate('count', 0);
 AppStorage.setOrCreate('todos', [] as TodoItem[]);
-AppStorage.setOrCreate(SHELL_MESSAGE_KEY, DEFAULT_SHELL_MESSAGE);
+if (AppStorage.get<string>(SHELL_MESSAGE_KEY) === undefined) {
+  AppStorage.setOrCreate(SHELL_MESSAGE_KEY, DEFAULT_SHELL_MESSAGE);
+}
 
 @Component
 export struct MainPage {
