@@ -1,0 +1,26 @@
+{
+  "module": {
+    "name": "plugin",
+    "type": "feature",
+    "description": "$string:module_desc",
+    "mainElement": "PluginAbility",
+    "deviceTypes": [
+      "phone"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "PluginAbility",
+        "srcEntry": "./ets/pluginability/PluginAbility.ets",
+        "description": "$string:PluginAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:PluginAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true
+      }
+    ]
+  }
+}

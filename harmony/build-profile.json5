@@ -37,6 +37,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "plugin",
+      "srcPath": "./plugin",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
     }
   ]
 }

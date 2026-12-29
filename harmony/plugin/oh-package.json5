@@ -1,0 +1,9 @@
+{
+  "name": "plugin",
+  "version": "1.0.0",
+  "description": "Shared cross-platform UI module.",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

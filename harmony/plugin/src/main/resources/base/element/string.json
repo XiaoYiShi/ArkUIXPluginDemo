@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Shared cross-platform plugin module"
+    },
+    {
+      "name": "PluginAbility_desc",
+      "value": "Plugin ability"
+    },
+    {
+      "name": "PluginAbility_label",
+      "value": "Plugin"
+    }
+  ]
+}
