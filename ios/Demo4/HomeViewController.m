@@ -76,7 +76,9 @@
 }
 
 - (void)pluginViewControllerDidReceiveCallback:(NSString *)reply {
-    self.callbackLabel.text = [NSString stringWithFormat:@"插件回调：%@", reply];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.callbackLabel.text = [NSString stringWithFormat:@"插件回调：%@", reply];
+    });
 }
 
 @end

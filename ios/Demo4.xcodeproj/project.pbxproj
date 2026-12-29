@@ -19,6 +19,7 @@
 		000000000000000000000069 /* libarkui_focuscontroller.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* libarkui_focuscontroller.xcframework */; };
 		00000000000000000000006D /* libarkui_ios.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* libarkui_ios.xcframework */; };
 		000000000000000000000071 /* libhilog.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* libhilog.xcframework */; };
+		000000000000000000000091 /* libbridge.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000090 /* libbridge.xcframework */; };
 		000000000000000000000079 /* libcrypto_openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* libcrypto_openssl.xcframework */; };
 		00000000000000000000007D /* libfile_fs.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007C /* libfile_fs.xcframework */; };
 		000000000000000000000081 /* libfile_streamrw.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000080 /* libfile_streamrw.xcframework */; };
@@ -29,6 +30,7 @@
 		00000000000000000000006A /* libarkui_focuscontroller.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* libarkui_focuscontroller.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		00000000000000000000006E /* libarkui_ios.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* libarkui_ios.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		000000000000000000000072 /* libhilog.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* libhilog.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		000000000000000000000092 /* libbridge.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000090 /* libbridge.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		00000000000000000000007A /* libcrypto_openssl.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* libcrypto_openssl.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		00000000000000000000007E /* libfile_fs.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007C /* libfile_fs.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		000000000000000000000082 /* libfile_streamrw.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000080 /* libfile_streamrw.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -48,6 +50,7 @@
 				00000000000000000000006A /* libarkui_focuscontroller.xcframework in Embed Frameworks */,
 				00000000000000000000006E /* libarkui_ios.xcframework in Embed Frameworks */,
 				000000000000000000000072 /* libhilog.xcframework in Embed Frameworks */,
+				000000000000000000000092 /* libbridge.xcframework in Embed Frameworks */,
 				00000000000000000000007A /* libcrypto_openssl.xcframework in Embed Frameworks */,
 				00000000000000000000007E /* libfile_fs.xcframework in Embed Frameworks */,
 				000000000000000000000082 /* libfile_streamrw.xcframework in Embed Frameworks */,
@@ -80,6 +83,7 @@
 		000000000000000000000068 /* libarkui_focuscontroller.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_focuscontroller.xcframework; path = frameworks/libarkui_focuscontroller.xcframework; sourceTree = "<group>"; };
 		00000000000000000000006C /* libarkui_ios.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_ios.xcframework; path = frameworks/libarkui_ios.xcframework; sourceTree = "<group>"; };
 		000000000000000000000070 /* libhilog.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libhilog.xcframework; path = frameworks/libhilog.xcframework; sourceTree = "<group>"; };
+		000000000000000000000090 /* libbridge.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libbridge.xcframework; path = frameworks/libbridge.xcframework; sourceTree = "<group>"; };
 		000000000000000000000078 /* libcrypto_openssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libcrypto_openssl.xcframework; path = frameworks/libcrypto_openssl.xcframework; sourceTree = "<group>"; };
 		00000000000000000000007C /* libfile_fs.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libfile_fs.xcframework; path = frameworks/libfile_fs.xcframework; sourceTree = "<group>"; };
 		000000000000000000000080 /* libfile_streamrw.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libfile_streamrw.xcframework; path = frameworks/libfile_streamrw.xcframework; sourceTree = "<group>"; };
@@ -97,6 +101,7 @@
 				000000000000000000000069 /* libarkui_focuscontroller.xcframework in Frameworks */,
 				00000000000000000000006D /* libarkui_ios.xcframework in Frameworks */,
 				000000000000000000000071 /* libhilog.xcframework in Frameworks */,
+				000000000000000000000091 /* libbridge.xcframework in Frameworks */,
 				000000000000000000000079 /* libcrypto_openssl.xcframework in Frameworks */,
 				00000000000000000000007D /* libfile_fs.xcframework in Frameworks */,
 				000000000000000000000081 /* libfile_streamrw.xcframework in Frameworks */,
@@ -154,6 +159,7 @@
 				000000000000000000000068 /* libarkui_focuscontroller.xcframework */,
 				00000000000000000000006C /* libarkui_ios.xcframework */,
 				000000000000000000000070 /* libhilog.xcframework */,
+				000000000000000000000090 /* libbridge.xcframework */,
 				000000000000000000000078 /* libcrypto_openssl.xcframework */,
 				00000000000000000000007C /* libfile_fs.xcframework */,
 				000000000000000000000080 /* libfile_streamrw.xcframework */,

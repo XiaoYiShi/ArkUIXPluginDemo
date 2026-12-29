@@ -39,7 +39,7 @@ export function setupPluginBridge(): void {
     hilog.info(DOMAIN, 'Demo4', 'plugin bridge ready');
   } catch (err) {
     bridgeImpl = null;
-    hilog.info(DOMAIN, 'Demo4', 'plugin bridge skipped on HarmonyOS');
+    hilog.info(DOMAIN, 'Demo4', 'plugin bridge unavailable: %{public}s', JSON.stringify(err));
   }
 }
 

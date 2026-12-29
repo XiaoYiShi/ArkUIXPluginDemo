@@ -48,15 +48,17 @@
 }
 
 - (void)shellBridgeDidReceiveCallback:(NSString *)reply {
-    if ([self.callbackDelegate respondsToSelector:@selector(pluginViewControllerDidReceiveCallback:)]) {
-        [self.callbackDelegate pluginViewControllerDidReceiveCallback:reply];
-    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if ([self.callbackDelegate respondsToSelector:@selector(pluginViewControllerDidReceiveCallback:)]) {
+            [self.callbackDelegate pluginViewControllerDidReceiveCallback:reply];
+        }
 
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"插件回调"
-                                                                 message:reply
-                                                          preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-    [self presentViewController:alert animated:YES completion:nil];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"插件回调"
+                                                                     message:reply
+                                                              preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
+    });
 }
 
 - (void)onSuccess:(NSString *)methodName resultValue:(id)resultValue {
