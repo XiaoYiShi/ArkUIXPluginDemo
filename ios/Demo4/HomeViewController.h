@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
+#import "PluginViewController.h"
 
-@interface HomeViewController : UIViewController
+@interface HomeViewController : UIViewController <PluginViewControllerDelegate>
 
 @end

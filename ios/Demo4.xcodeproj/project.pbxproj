@@ -10,6 +10,7 @@
 		00000000000000000000001D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* AppDelegate.m */; };
 		00000000000000000000001E /* HomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000024 /* HomeViewController.m */; };
 		00000000000000000000001F /* PluginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000016 /* PluginViewController.m */; };
+		000000000000000000000027 /* ShellBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000028 /* ShellBridge.m */; };
 		000000000000000000000020 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* main.m */; };
 		000000000000000000000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000019 /* Assets.xcassets */; };
 		000000000000000000000022 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001A /* LaunchScreen.storyboard */; };
@@ -68,6 +69,8 @@
 		000000000000000000000015 /* PluginViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PluginViewController.h; sourceTree = "<group>"; };
 		000000000000000000000026 /* PluginConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PluginConfig.h; sourceTree = "<group>"; };
 		000000000000000000000016 /* PluginViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PluginViewController.m; sourceTree = "<group>"; };
+		000000000000000000000029 /* ShellBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShellBridge.h; sourceTree = "<group>"; };
+		000000000000000000000028 /* ShellBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShellBridge.m; sourceTree = "<group>"; };
 		000000000000000000000017 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		000000000000000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		000000000000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -134,6 +137,8 @@
 				000000000000000000000026 /* PluginConfig.h */,
 				000000000000000000000015 /* PluginViewController.h */,
 				000000000000000000000016 /* PluginViewController.m */,
+				000000000000000000000029 /* ShellBridge.h */,
+				000000000000000000000028 /* ShellBridge.m */,
 				000000000000000000000017 /* main.m */,
 				000000000000000000000018 /* Info.plist */,
 				000000000000000000000019 /* Assets.xcassets */,
@@ -252,6 +257,7 @@
 				00000000000000000000001D /* AppDelegate.m in Sources */,
 				00000000000000000000001E /* HomeViewController.m in Sources */,
 				00000000000000000000001F /* PluginViewController.m in Sources */,
+				000000000000000000000027 /* ShellBridge.m in Sources */,
 				000000000000000000000020 /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

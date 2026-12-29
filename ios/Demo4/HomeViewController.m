@@ -2,6 +2,10 @@
 #import "PluginConfig.h"
 #import "PluginViewController.h"
 
+@interface HomeViewController ()
+@property (nonatomic, strong) UILabel *callbackLabel;
+@end
+
 @implementation HomeViewController
 
 - (void)viewDidLoad {
@@ -21,6 +25,14 @@
     subtitle.textAlignment = NSTextAlignmentCenter;
     subtitle.translatesAutoresizingMaskIntoConstraints = NO;
 
+    self.callbackLabel = [[UILabel alloc] init];
+    self.callbackLabel.text = @"还没有收到插件回调";
+    self.callbackLabel.font = [UIFont systemFontOfSize:14];
+    self.callbackLabel.textColor = [UIColor systemBlueColor];
+    self.callbackLabel.textAlignment = NSTextAlignmentCenter;
+    self.callbackLabel.numberOfLines = 0;
+    self.callbackLabel.translatesAutoresizingMaskIntoConstraints = NO;
+
     UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
     [button setTitle:@"打开插件页面" forState:UIControlStateNormal];
     button.titleLabel.font = [UIFont systemFontOfSize:18 weight:UIFontWeightSemibold];
@@ -32,14 +44,18 @@
 
     [self.view addSubview:title];
     [self.view addSubview:subtitle];
+    [self.view addSubview:self.callbackLabel];
     [self.view addSubview:button];
 
     [NSLayoutConstraint activateConstraints:@[
         [title.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
-        [title.centerYAnchor constraintEqualToAnchor:self.view.centerYAnchor constant:-48],
+        [title.centerYAnchor constraintEqualToAnchor:self.view.centerYAnchor constant:-64],
         [subtitle.topAnchor constraintEqualToAnchor:title.bottomAnchor constant:12],
         [subtitle.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
-        [button.topAnchor constraintEqualToAnchor:subtitle.bottomAnchor constant:32],
+        [self.callbackLabel.topAnchor constraintEqualToAnchor:subtitle.bottomAnchor constant:16],
+        [self.callbackLabel.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:24],
+        [self.callbackLabel.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-24],
+        [button.topAnchor constraintEqualToAnchor:self.callbackLabel.bottomAnchor constant:32],
         [button.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
         [button.widthAnchor constraintEqualToConstant:220],
         [button.heightAnchor constraintEqualToConstant:44]
@@ -49,7 +65,12 @@
 - (void)openPlugin {
     PluginViewController *page = [[PluginViewController alloc] initWithInstanceName:Demo4PluginInstanceName()];
     page.title = @"插件页面";
+    page.callbackDelegate = self;
     [self.navigationController pushViewController:page animated:YES];
+}
+
+- (void)pluginViewControllerDidReceiveCallback:(NSString *)reply {
+    self.callbackLabel.text = [NSString stringWithFormat:@"插件回调：%@", reply];
 }
 
 @end
