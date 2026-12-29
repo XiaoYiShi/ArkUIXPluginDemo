@@ -1,19 +1,25 @@
+import { common } from '@kit.AbilityKit';
 import { DetailParam, TodoItem } from '../model/TodoItem';
 import { DetailPage } from './DetailPage';
+import { callbackToShell, readShellMessage, SHELL_MESSAGE_KEY } from '../shell/ShellLink';
 
 AppStorage.setOrCreate('count', 0);
 AppStorage.setOrCreate('todos', [] as TodoItem[]);
+AppStorage.setOrCreate(SHELL_MESSAGE_KEY, '尚未收到壳工程调用');
 
 @Component
 export struct MainPage {
   @StorageLink('count') count: number = 0;
   @StorageLink('todos') todos: TodoItem[] = [];
+  @StorageLink('shellMessage') shellMessage: string = '尚未收到壳工程调用';
   @State inputText: string = '';
+  @State callbackStatus: string = '还没有回调壳工程';
   @Provide('pageStack') pageStack: NavPathStack = new NavPathStack();
   private nextId: number = 1;
 
   aboutToAppear(): void {
     this.reloadFromStorage();
+    this.shellMessage = readShellMessage();
   }
 
   private reloadFromStorage(): void {
@@ -31,6 +37,13 @@ export struct MainPage {
   private persist(): void {
     AppStorage.setOrCreate('todos', this.todos);
     AppStorage.setOrCreate('count', this.count);
+  }
+
+  private replyToShell(): void {
+    const reply = `插件已处理：${this.shellMessage}`;
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    callbackToShell(reply, context);
+    this.callbackStatus = '已向壳工程发出回调';
   }
 
   private addTodo(): void {
@@ -62,7 +75,25 @@ export struct MainPage {
         Text('页面 UI 放在 plugin 模块')
           .fontSize(14)
           .fontColor('#666666')
+          .margin({ bottom: 12 })
+
+        Text(`壳工程调用：${this.shellMessage}`)
+          .fontSize(14)
+          .fontColor('#1976D2')
+          .margin({ bottom: 8 })
+
+        Text(this.callbackStatus)
+          .fontSize(13)
+          .fontColor('#666666')
+          .margin({ bottom: 12 })
+
+        Button('回调壳工程')
+          .width('70%')
+          .height(40)
           .margin({ bottom: 20 })
+          .onClick(() => {
+            this.replyToShell();
+          })
 
         Row() {
           Button('-')
